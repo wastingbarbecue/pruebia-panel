@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebia · Centro de control</title>
+<meta name="theme-color" content="#080e18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#080e18;--card:#111a2b;--line:#1f2c44;--tx:#eef2f8;--mut:#93a3bd;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--ac:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:18px 16px 8px;max-width:980px;margin:auto}
+h1{margin:0;font-size:22px}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+main{max-width:980px;margin:auto;padding:0 16px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;line-height:1.1;margin-top:4px}
+.kpi span{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+h2{font-size:15px;margin:22px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.day{margin:12px 0 4px;font-weight:600}
+.post{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.hora{min-width:46px;color:var(--mut);font-variant-numeric:tabular-nums}
+.t{flex:1}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.b{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.b.ig{color:#f472b6}.b.tt{color:#67e8f9}.b.yt{color:#f87171}.b.af{color:var(--warn);border-color:#7c5a12}
+.st{font-size:12px;white-space:nowrap}
+.st.programado{color:var(--ac)}.st.publicado{color:var(--ok)}.st.fallo{color:var(--bad);font-weight:700}.st.pasado{color:var(--warn)}
+.task{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.task input{margin-top:3px;width:18px;height:18px;accent-color:var(--ok)}
+.task.done .tt{text-decoration:line-through;color:var(--mut)}
+.task small,.auto small{color:var(--mut);display:block}
+.auto{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--ok);flex:none}
+.dot.pc{background:var(--warn)}.dot.bad{background:var(--bad)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{color:var(--ac);text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:8px;background:var(--card)}
+.alert{border-color:#7c2d2d;background:#2a1215;color:#fecaca;margin:10px 0}
+.warn{border-color:#7c5a12;background:#2a2008;color:#fde68a;margin:10px 0}
+footer{color:var(--mut);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pruebia · Centro de control</h1>
+  <div class="sub" id="act">Cargando…</div>
+</header>
+<main>
+  <div id="avisos"></div>
+  <div class="kpis" id="kpis"></div>
+  <h2>Publicaciones</h2>
+  <div class="card" id="posts"></div>
+  <h2>Tus pendientes</h2>
+  <div class="card" id="tareas"></div>
+  <h2>Automatizaciones</h2>
+  <div class="card" id="autos"></div>
+  <h2>Enlaces</h2>
+  <div class="links" id="links"></div>
+  <footer>Los datos se actualizan cuando corre el chequeo del PC (14:30 y 20:00 CDMX) o cuando se lo pides a Claude. El panel no consulta Metricool en vivo: mira la hora de la última actualización arriba. Las casillas de pendientes se guardan solo en este dispositivo.</footer>
+</main>
+<script>
+const TZ='America/Mexico_City';
+const $=id=>document.getElementById(id);
+const fmtDia=d=>new Intl.DateTimeFormat('es-MX',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(d);
+const fmtHora=d=>new Intl.DateTimeFormat('es-MX',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+const fmtFull=d=>new Intl.DateTimeFormat('es-MX',{timeZone:TZ,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+const keyDia=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const redes={instagram:['ig','Instagram'],tiktok:['tt','TikTok'],youtube:['yt','YouTube']};
+let datos=null;
+const load=()=>JSON.parse(localStorage.getItem('pruebia.tareas')||'{}');
+const save=o=>localStorage.setItem('pruebia.tareas',JSON.stringify(o));
+
+function estadoPost(p,now){
+  const t=new Date(p.fecha);
+  if(p.estado==='publicado')return['publicado','Salió'];
+  if(p.estado==='fallo')return['fallo','NO SALIÓ'];
+  if(p.estado==='borrador')return['pasado','Borrador'];
+  if(now-t>30*60000)return['pasado','Hora pasada: confirmar'];
+  return['programado','Programado'];
+}
+function render(){
+  if(!datos)return;
+  const now=new Date(), act=new Date(datos.actualizado);
+  const horas=(now-act)/3600000;
+  $('act').textContent='Última actualización: '+fmtFull(act)+' (hora CDMX) · '+datos.fuente;
+  let av='';
+  if(horas>26)av+='<div class="card warn">Datos con más de 26 horas. Si el PC estuvo apagado, el chequeo no corrió: abre Metricool para ver el estado real.</div>';
+  (datos.alertas||[]).forEach(a=>av+='<div class="card alert">'+esc(a)+'</div>');
+  const futuros=datos.posts.filter(p=>p.estado==='programado'&&new Date(p.fecha)>now).sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
+  const prox=futuros[0], ult=futuros[futuros.length-1];
+  const dias=ult?Math.max(0,(new Date(ult.fecha)-now)/86400000):0;
+  if(futuros.length<=3||dias<3)av+='<div class="card warn">Cola baja: toca generar contenido nuevo (abre Claude Code en la carpeta Business AI y escribe: produce el contenido de la próxima semana).</div>';
+  $('avisos').innerHTML=av;
+  const pend=datos.tareas.filter(t=>!load()[t.id]);
+  $('kpis').innerHTML=
+   '<div class="card kpi"><span>Posts en cola</span><b>'+futuros.length+'</b></div>'+
+   '<div class="card kpi"><span>Cola alcanza</span><b>'+dias.toFixed(1)+' días</b></div>'+
+   '<div class="card kpi"><span>Próximo post</span><b style="font-size:16px">'+(prox?esc(fmtFull(new Date(prox.fecha))):'—')+'</b></div>'+
+   '<div class="card kpi"><span>Pendientes tuyos</span><b>'+pend.length+'</b></div>';
+  const por={};datos.posts.slice().sort((a,b)=>new Date(a.fecha)-new Date(b.fecha)).forEach(p=>{const k=keyDia(new Date(p.fecha));(por[k]=por[k]||[]).push(p)});
+  $('posts').innerHTML=Object.keys(por).map(k=>{
+    const d=new Date(por[k][0].fecha);
+    return '<div class="day">'+esc(fmtDia(d))+'</div>'+por[k].map(p=>{
+      const [c,txt]=estadoPost(p,now);
+      const b=p.redes.map(r=>{const x=redes[r]||['',r];return '<span class="b '+x[0]+'">'+x[1]+'</span>'}).join('')+(p.afiliado?'<span class="b af">afiliado: '+esc(p.afiliado)+'</span>':'')+(p.origen?'<span class="b">'+esc(p.origen)+'</span>':'');
+      return '<div class="post"><div class="hora">'+fmtHora(new Date(p.fecha))+'</div><div class="t">'+esc(p.titulo)+'<div class="badges">'+b+'</div></div><div class="st '+c+'">'+txt+'</div></div>';
+    }).join('');
+  }).join('');
+  const hechas=load();
+  $('tareas').innerHTML=datos.tareas.map(t=>
+    '<label class="task '+(hechas[t.id]?'done':'')+'"><input type="checkbox" data-id="'+esc(t.id)+'" '+(hechas[t.id]?'checked':'')+'><span class="tt">'+esc(t.titulo)+'<small>'+(t.fecha?esc(fmtFull(new Date(t.fecha)))+' · ':'')+esc(t.detalle||'')+'</small></span></label>').join('');
+  document.querySelectorAll('#tareas input').forEach(i=>i.onchange=()=>{const h=load();h[i.dataset.id]=i.checked;save(h);render()});
+  $('autos').innerHTML=datos.automatizaciones.map(a=>'<div class="auto"><div class="dot '+(a.donde==='pc'?'pc':a.estado==='falla'?'bad':'')+'"></div><div><b>'+esc(a.nombre)+'</b> · '+esc(a.donde==='pc'?'corre en el PC':'corre en la nube')+'<small>'+esc(a.detalle)+'</small></div></div>').join('');
+  $('links').innerHTML=datos.enlaces.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.texto)+'</a>').join('');
+}
+async function cargar(){
+  try{const r=await fetch('datos.json?t='+Date.now(),{cache:'no-store'});datos=await r.json();localStorage.setItem('pruebia.datos',JSON.stringify(datos));}
+  catch(e){const c=localStorage.getItem('pruebia.datos');if(c)datos=JSON.parse(c);}
+  render();
+}
+cargar();setInterval(cargar,5*60000);setInterval(render,60000);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
