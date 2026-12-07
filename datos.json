@@ -1,52 +1,292 @@
 {
-  "actualizado": "2026-12-07T02:35:00-06:00",
-  "fuente": "carga manual de Claude (7-dic); luego, el chequeo del PC",
+  "actualizado": "2026-12-07T01:34-06:00",
+  "fuente": "chequeo automatico del PC",
   "alertas": [],
   "posts": [
-    {"fecha": "2026-12-07T10:00:00-06:00", "redes": ["youtube"], "titulo": "Short 06b", "origen": "YouTube Studio (por ti)", "estado": "programado"},
-    {"fecha": "2026-12-07T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "Make pidió permiso para enviar correos", "estado": "programado"},
-    {"fecha": "2026-12-07T18:00:00-06:00", "redes": ["youtube"], "titulo": "Short 01b", "origen": "YouTube Studio (por ti)", "estado": "programado"},
-    {"fecha": "2026-12-08T10:00:00-06:00", "redes": ["youtube"], "titulo": "Video 02b", "origen": "YouTube Studio (por ti)", "estado": "programado"},
-    {"fecha": "2026-12-08T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "ElevenLabs: la web dice 1 crédito, medimos 0,41", "afiliado": "ElevenLabs", "estado": "programado"},
-    {"fecha": "2026-12-09T10:00:00-06:00", "redes": ["youtube"], "titulo": "Short 02b", "origen": "YouTube Studio (por ti)", "estado": "programado"},
-    {"fecha": "2026-12-09T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "Make: 53 s, n8n: 25 s (medido)", "estado": "programado"},
-    {"fecha": "2026-12-10T10:00:00-06:00", "redes": ["youtube"], "titulo": "Short 03b", "origen": "YouTube Studio (por ti)", "estado": "programado"},
-    {"fecha": "2026-12-10T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "ElevenLabs gratis: no incluye licencia comercial", "afiliado": "ElevenLabs", "estado": "programado"},
-    {"fecha": "2026-12-10T18:00:00-06:00", "redes": ["youtube"], "titulo": "Video 05: Systeme.io, lo que funcionó y lo que no", "afiliado": "Systeme.io", "estado": "programado"},
-    {"fecha": "2026-12-11T10:00:00-06:00", "redes": ["youtube"], "titulo": "Short 04b", "origen": "YouTube Studio (por ti)", "estado": "programado"},
-    {"fecha": "2026-12-11T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "n8n: 20 de 20, con trampa", "estado": "programado"},
-    {"fecha": "2026-12-12T10:00:00-06:00", "redes": ["youtube"], "titulo": "Short 05b", "origen": "YouTube Studio (por ti)", "estado": "programado"},
-    {"fecha": "2026-12-12T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "Cómo lograr que una voz mexicana diga bien \"Make\"", "afiliado": "ElevenLabs", "estado": "programado"},
-    {"fecha": "2026-12-13T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "El asistente de n8n dio 1 de 20", "estado": "programado"},
-    {"fecha": "2026-12-14T10:00:00-06:00", "redes": ["youtube"], "titulo": "Video 04: ElevenLabs, mismo texto, cuatro modelos", "afiliado": "ElevenLabs", "estado": "programado"},
-    {"fecha": "2026-12-14T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "La IA inventa cosas de tu negocio", "estado": "programado"},
-    {"fecha": "2026-12-15T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "n8n: 84 segundos y cuánto costó", "estado": "programado"},
-    {"fecha": "2026-12-16T13:00:00-06:00", "redes": ["instagram", "tiktok"], "titulo": "Lo que n8n sí hace y lo que no", "estado": "programado"}
+    {
+      "fecha": "2026-12-07T10:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Short 06b",
+      "origen": "YouTube Studio (por ti)",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-07T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "Make pidió permiso para enviar correos",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-07T18:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Short 01b",
+      "origen": "YouTube Studio (por ti)",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-08T10:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Video 02b",
+      "origen": "YouTube Studio (por ti)",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-08T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "ElevenLabs: la web dice 1 crédito, medimos 0,41",
+      "afiliado": "ElevenLabs",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-09T10:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Short 02b",
+      "origen": "YouTube Studio (por ti)",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-09T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "Make: 53 s, n8n: 25 s (medido)",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-10T10:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Short 03b",
+      "origen": "YouTube Studio (por ti)",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-10T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "ElevenLabs gratis: no incluye licencia comercial",
+      "afiliado": "ElevenLabs",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-10T18:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Video 05: Systeme.io, lo que funcionó y lo que no",
+      "afiliado": "Systeme.io",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-11T10:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Short 04b",
+      "origen": "YouTube Studio (por ti)",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-11T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "n8n: 20 de 20, con trampa",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-12T10:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Short 05b",
+      "origen": "YouTube Studio (por ti)",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-12T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "Cómo lograr que una voz mexicana diga bien \"Make\"",
+      "afiliado": "ElevenLabs",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-13T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "El asistente de n8n dio 1 de 20",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-14T10:00:00-06:00",
+      "redes": [
+        "youtube"
+      ],
+      "titulo": "Video 04: ElevenLabs, mismo texto, cuatro modelos",
+      "afiliado": "ElevenLabs",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-14T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "La IA inventa cosas de tu negocio",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-15T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "n8n: 84 segundos y cuánto costó",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-16T13:00:00-06:00",
+      "redes": [
+        "instagram",
+        "tiktok"
+      ],
+      "titulo": "Lo que n8n sí hace y lo que no",
+      "estado": "programado"
+    }
   ],
   "tareas": [
-    {"id": "metricool-avisos", "titulo": "Activar en Metricool el aviso por correo de publicaciones fallidas", "detalle": "Ajustes de la cuenta, notificaciones. Instalar también la app del celular."},
-    {"id": "primer-post", "fecha": "2026-12-07T12:00:00-06:00", "titulo": "Revisar que salió el primer post (Instagram y TikTok)", "detalle": "Sale automático a las 13:00."},
-    {"id": "pp-short08", "fecha": "2026-12-08T11:00:00-06:00", "titulo": "Marcar Paid partnership en Instagram: Short 08", "detalle": "Planificador de Metricool, antes de las 13:00."},
-    {"id": "pp-short09-yt05", "fecha": "2026-12-10T11:00:00-06:00", "titulo": "Paid partnership en IG (Short 09) y promoción pagada en YouTube (video 05)", "detalle": "IG antes de las 13:00; YouTube antes de las 18:00."},
-    {"id": "pp-short10", "fecha": "2026-12-12T11:00:00-06:00", "titulo": "Marcar Paid partnership en Instagram: Short 10", "detalle": "Antes de las 13:00."},
-    {"id": "revision-domingo", "fecha": "2026-12-13T19:00:00-06:00", "titulo": "Revisión semanal: pedir contenido nuevo a Claude", "detalle": "Escribir: produce el contenido de la próxima semana. Se repite cada domingo."},
-    {"id": "yt04", "fecha": "2026-12-13T20:30:00-06:00", "titulo": "Marcar promoción pagada en YouTube: video 04", "detalle": "Antes de las 10:00 del lunes 14."},
-    {"id": "captura-06", "titulo": "Grabar 20 s de pantalla real de ElevenLabs para el video 06", "detalle": "Desbloquea el video 06. Mejor aún: 20 notas de voz reales."},
-    {"id": "accesos", "titulo": "Revocar los accesos de prueba abiertos", "detalle": "Conexiones de n8n, Make y Systeme.io usadas en las pruebas."}
+    {
+      "id": "metricool-avisos",
+      "titulo": "Activar en Metricool el aviso por correo de publicaciones fallidas",
+      "detalle": "Ajustes de la cuenta, notificaciones. Instalar también la app del celular."
+    },
+    {
+      "id": "primer-post",
+      "fecha": "2026-12-07T12:00:00-06:00",
+      "titulo": "Revisar que salió el primer post (Instagram y TikTok)",
+      "detalle": "Sale automático a las 13:00."
+    },
+    {
+      "id": "pp-short08",
+      "fecha": "2026-12-08T11:00:00-06:00",
+      "titulo": "Marcar Paid partnership en Instagram: Short 08",
+      "detalle": "Planificador de Metricool, antes de las 13:00."
+    },
+    {
+      "id": "pp-short09-yt05",
+      "fecha": "2026-12-10T11:00:00-06:00",
+      "titulo": "Paid partnership en IG (Short 09) y promoción pagada en YouTube (video 05)",
+      "detalle": "IG antes de las 13:00; YouTube antes de las 18:00."
+    },
+    {
+      "id": "pp-short10",
+      "fecha": "2026-12-12T11:00:00-06:00",
+      "titulo": "Marcar Paid partnership en Instagram: Short 10",
+      "detalle": "Antes de las 13:00."
+    },
+    {
+      "id": "revision-domingo",
+      "fecha": "2026-12-13T19:00:00-06:00",
+      "titulo": "Revisión semanal: pedir contenido nuevo a Claude",
+      "detalle": "Escribir: produce el contenido de la próxima semana. Se repite cada domingo."
+    },
+    {
+      "id": "yt04",
+      "fecha": "2026-12-13T20:30:00-06:00",
+      "titulo": "Marcar promoción pagada en YouTube: video 04",
+      "detalle": "Antes de las 10:00 del lunes 14."
+    },
+    {
+      "id": "captura-06",
+      "titulo": "Grabar 20 s de pantalla real de ElevenLabs para el video 06",
+      "detalle": "Desbloquea el video 06. Mejor aún: 20 notas de voz reales."
+    },
+    {
+      "id": "accesos",
+      "titulo": "Revocar los accesos de prueba abiertos",
+      "detalle": "Conexiones de n8n, Make y Systeme.io usadas en las pruebas."
+    }
   ],
   "automatizaciones": [
-    {"nombre": "Publicaciones en Metricool", "donde": "nube", "estado": "ok", "detalle": "Instagram, TikTok y YouTube, publicación automática."},
-    {"nombre": "Embudo de Systeme.io", "donde": "nube", "estado": "ok", "detalle": "Registro, etiqueta y correo de bienvenida. Probado de punta a punta el 7-dic."},
-    {"nombre": "Recordatorios de Google Calendar", "donde": "nube", "estado": "ok", "detalle": "Avisan lo manual y la revisión semanal de cada domingo."},
-    {"nombre": "Chequeo de publicaciones (14:30 y 20:00)", "donde": "pc", "estado": "ok", "detalle": "Avisa por correo si un post no salió, qué salió y si la cola es baja. Necesita el PC encendido."},
-    {"nombre": "Borrador semanal (domingo 18:00)", "donde": "pc", "estado": "ok", "detalle": "Prepara el tema y los guiones de la semana. Necesita el PC encendido."}
+    {
+      "nombre": "Publicaciones en Metricool",
+      "donde": "nube",
+      "estado": "ok",
+      "detalle": "Instagram, TikTok y YouTube, publicación automática."
+    },
+    {
+      "nombre": "Embudo de Systeme.io",
+      "donde": "nube",
+      "estado": "ok",
+      "detalle": "Registro, etiqueta y correo de bienvenida. Probado de punta a punta el 7-dic."
+    },
+    {
+      "nombre": "Recordatorios de Google Calendar",
+      "donde": "nube",
+      "estado": "ok",
+      "detalle": "Avisan lo manual y la revisión semanal de cada domingo."
+    },
+    {
+      "nombre": "Chequeo de publicaciones (14:30 y 20:00)",
+      "donde": "pc",
+      "estado": "ok",
+      "detalle": "Avisa por correo si un post no salió, qué salió y si la cola es baja. Necesita el PC encendido."
+    },
+    {
+      "nombre": "Borrador semanal (domingo 18:00)",
+      "donde": "pc",
+      "estado": "ok",
+      "detalle": "Prepara el tema y los guiones de la semana. Necesita el PC encendido."
+    }
   ],
   "enlaces": [
-    {"texto": "Planificador de Metricool", "url": "https://app.metricool.com/planner"},
-    {"texto": "YouTube Studio", "url": "https://studio.youtube.com"},
-    {"texto": "Canal de YouTube", "url": "https://www.youtube.com/@pruebiaia"},
-    {"texto": "Instagram", "url": "https://www.instagram.com/pruebiaia"},
-    {"texto": "TikTok", "url": "https://www.tiktok.com/@pruebiaia"},
-    {"texto": "Página de captura", "url": "https://www.pruebiaia.com"}
+    {
+      "texto": "Planificador de Metricool",
+      "url": "https://app.metricool.com/planner"
+    },
+    {
+      "texto": "YouTube Studio",
+      "url": "https://studio.youtube.com"
+    },
+    {
+      "texto": "Canal de YouTube",
+      "url": "https://www.youtube.com/@pruebiaia"
+    },
+    {
+      "texto": "Instagram",
+      "url": "https://www.instagram.com/pruebiaia"
+    },
+    {
+      "texto": "TikTok",
+      "url": "https://www.tiktok.com/@pruebiaia"
+    },
+    {
+      "texto": "Página de captura",
+      "url": "https://www.pruebiaia.com"
+    }
   ]
 }
